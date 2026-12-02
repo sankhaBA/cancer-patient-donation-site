@@ -7,7 +7,6 @@ import DocumentsCTA from "@/components/DocumentsCTA";
 import ContactDetails from "@/components/ContactDetails";
 import HospitalDoctor from "@/components/HospitalDoctor";
 import BankAccounts from "@/components/BankAccounts";
-import TreatmentTimeline from "@/components/TreatmentTimeline";
 import Footer from "@/components/Footer";
 import ParentsDetails from "@/components/ParentsDetails";
 import { dummyData } from "@/data/dummy";
@@ -23,7 +22,7 @@ const geistMono = Geist_Mono({
 });
 
 export default function Home() {
-  const { patient, disease, docsLink, contact, hospital, bankAccounts, treatmentPlan, parents } = dummyData;
+  const { patient, disease, docsLink, contact, hospital, bankAccounts, parents } = dummyData;
   return (
     <div
       className="min-h-screen"
@@ -53,6 +52,7 @@ export default function Home() {
         <ParentsDetails mother={parents.mother} father={parents.father} />
         <HospitalDoctor hospital={hospital.hospital} doctor={hospital.doctor} />
         <BankAccounts accounts={bankAccounts} />
+        {/* Treatment Costs Timeline hidden: treatment is currently stopped and the timeline is outdated.
         <TreatmentTimeline
           treatmentName={treatmentPlan.treatmentName}
           description={treatmentPlan.description}
@@ -65,6 +65,7 @@ export default function Home() {
               : 0
           }
         />
+        */}
       </main>
       <Footer />
     </div>

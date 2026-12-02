@@ -46,16 +46,7 @@ export default function TreatmentTimeline({
           <p className="text-sm text-zinc-500">Treatment</p>
           <p className="font-medium text-zinc-800">{treatmentName}</p>
           <p className="mt-2 text-zinc-700">{description}</p>
-          <div className="mt-4 flex flex-col gap-4 sm:flex-row">
-            <div className="flex-1 rounded-xl p-4 flex flex-col items-start" style={{ background: '#E6E6FA' }}>
-              <p className="text-sm" style={{ color: '#7C6A9C' }}>Total Needed</p>
-              <p className="text-2xl font-bold" style={{ color: '#7C6A9C' }}>{formatter.format(totalAmount)}</p>
-            </div>
-            <div className="flex-1 rounded-xl bg-green-50 p-4 flex flex-col items-start">
-              <p className="text-sm text-green-700">Currently Collected</p>
-              <p className="text-2xl font-bold text-green-900">{formatter.format(collectedAmount)}</p>
-            </div>
-          </div>
+          {/* Total Needed / Currently Collected boxes hidden: treatment has stopped */}
         </div>
         <div className="mt-6">
           <ol className="relative border-l border-zinc-200 pl-6">
