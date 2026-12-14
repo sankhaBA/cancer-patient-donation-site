@@ -10,6 +10,7 @@ import BankAccounts from "@/components/BankAccounts";
 import TreatmentTimeline from "@/components/TreatmentTimeline";
 import Footer from "@/components/Footer";
 import ParentsDetails from "@/components/ParentsDetails";
+import TreatmentPausedModal from "@/components/TreatmentPausedModal";
 import { dummyData } from "@/data/dummy";
 
 const geistSans = Geist({
@@ -25,48 +26,53 @@ const geistMono = Geist_Mono({
 export default function Home() {
   const { patient, disease, docsLink, contact, hospital, bankAccounts, treatmentPlan, parents } = dummyData;
   return (
-    <div
-      className="min-h-screen"
-      style={{
-        backgroundImage: "url('/images/backgroundImage2.png')",
-        backgroundRepeat: 'no-repeat',
-        backgroundSize: 'cover',
-        backgroundAttachment: 'fixed',
-      }}
-    >
-      <Head>
-        <title>Help {patient.name} | Donation Request</title>
-        <meta name="description" content="Support Dimanya's urgent cancer treatment with your donation." />
-      </Head>
-      <Hero
-        name={patient.name}
-        age={patient.age}
-        diseaseTitle={disease.title}
-        summary={disease.summary}
-        docsLink={docsLink}
-      />
-      <main>
-        <PatientInfo name={patient.name} age={patient.age} />
-        <DiseaseSummary title={disease.title} summary={disease.summary} />
-        <DocumentsCTA />
-        <ContactDetails address={contact.address} phones={contact.phones} emails={contact.emails} />
-        <ParentsDetails mother={parents.mother} father={parents.father} />
-        <HospitalDoctor hospital={hospital.hospital} doctor={hospital.doctor} />
-        <BankAccounts accounts={bankAccounts} />
-        <TreatmentTimeline
-          treatmentName={treatmentPlan.treatmentName}
-          description={treatmentPlan.description}
-          totalAmount={treatmentPlan.totalAmount}
-          currency={treatmentPlan.currency}
-          deadlines={treatmentPlan.deadlines}
-          collectedAmount={
-            typeof process.env.NEXT_PUBLIC_COLLECTED_AMOUNT !== 'undefined'
-              ? Number(process.env.NEXT_PUBLIC_COLLECTED_AMOUNT)
-              : 0
-          }
+    <>
+      <TreatmentPausedModal />
+      {/* inert: page stays visible behind the modal but cannot be used */}
+      <div
+        inert
+        className="min-h-screen"
+        style={{
+          backgroundImage: "url('/images/backgroundImage2.png')",
+          backgroundRepeat: 'no-repeat',
+          backgroundSize: 'cover',
+          backgroundAttachment: 'fixed',
+        }}
+      >
+        <Head>
+          <title>Help {patient.name} | Donation Request</title>
+          <meta name="description" content="Support Dimanya's urgent cancer treatment with your donation." />
+        </Head>
+        <Hero
+          name={patient.name}
+          age={patient.age}
+          diseaseTitle={disease.title}
+          summary={disease.summary}
+          docsLink={docsLink}
         />
-      </main>
-      <Footer />
-    </div>
+        <main>
+          <PatientInfo name={patient.name} age={patient.age} />
+          <DiseaseSummary title={disease.title} summary={disease.summary} />
+          <DocumentsCTA />
+          <ContactDetails address={contact.address} phones={contact.phones} emails={contact.emails} />
+          <ParentsDetails mother={parents.mother} father={parents.father} />
+          <HospitalDoctor hospital={hospital.hospital} doctor={hospital.doctor} />
+          <BankAccounts accounts={bankAccounts} />
+          <TreatmentTimeline
+            treatmentName={treatmentPlan.treatmentName}
+            description={treatmentPlan.description}
+            totalAmount={treatmentPlan.totalAmount}
+            currency={treatmentPlan.currency}
+            deadlines={treatmentPlan.deadlines}
+            collectedAmount={
+              typeof process.env.NEXT_PUBLIC_COLLECTED_AMOUNT !== 'undefined'
+                ? Number(process.env.NEXT_PUBLIC_COLLECTED_AMOUNT)
+                : 0
+            }
+          />
+        </main>
+        <Footer />
+      </div>
+    </>
   );
 }
